@@ -6,23 +6,16 @@ const authMiddleware = async (req, res, next) => {
         // Get token from header
         const token = req.header('Authorization')?.replace('Bearer ', '');
 
-        console.log('Auth middleware - Token received:', token ? token.substring(0, 20) + '...' : 'null');
-
         if (!token) {
-            console.log('Auth middleware - No token provided');
             return res.status(401).json({ message: 'No token, authorization denied' });
         }
 
         // Verify token
-        // Verify token
         const secret = config.jwtSecret;
-        console.log('Auth middleware - Using secret:', secret ? '***Present***' : 'MISSING');
         const decoded = jwt.verify(token, secret);
         req.user = decoded;
-        console.log('Auth middleware - Decoded user:', decoded);
         next();
     } catch (error) {
-        console.log('Auth middleware - Token verification failed:', error.message);
         res.status(401).json({ message: 'Token is not valid' });
     }
 };
@@ -30,11 +23,7 @@ const authMiddleware = async (req, res, next) => {
 // Role-based authorization middleware
 const authorize = (...roles) => {
     return (req, res, next) => {
-        console.log('Authorize middleware - Required roles:', roles);
-        console.log('Authorize middleware - User role:', req.user?.role);
-
         if (!req.user || !req.user.role) {
-            console.log('Authorize middleware - User role not found');
             return res.status(403).json({
                 message: 'Access denied: User role not found in token',
                 receivedRole: req.user?.role || 'none',
@@ -43,7 +32,6 @@ const authorize = (...roles) => {
         }
 
         if (!roles.includes(req.user.role)) {
-            console.log('Authorize middleware - Insufficient permissions');
             return res.status(403).json({
                 message: 'Access denied: Insufficient permissions',
                 receivedRole: req.user.role,
@@ -51,7 +39,6 @@ const authorize = (...roles) => {
             });
         }
 
-        console.log('Authorize middleware - Access granted');
         next();
     };
 };

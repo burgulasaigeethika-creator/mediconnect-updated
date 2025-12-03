@@ -93,6 +93,7 @@ app.use('/api/contact', require('./routes/contactRoutes'));
 app.use('/api/medicines', require('./routes/medicineRoutes'));
 app.use('/api/pharmacists', require('./routes/pharmacistRoutes'));
 app.use('/api/prescription-orders', require('./routes/prescriptionOrderRoutes'));
+app.use('/api/notifications', require('./routes/notificationRoutes'));
 
 // 404 handler - must be after all routes
 app.use(notFound);

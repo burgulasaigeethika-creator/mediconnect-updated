@@ -18,15 +18,10 @@ const errorHandler = (err, req, res, next) => {
     err.statusCode = err.statusCode || 500;
     err.status = err.status || 'error';
 
-    // Log error details for debugging
-    console.error('ERROR 💥:', {
-        message: err.message,
-        stack: err.stack,
-        statusCode: err.statusCode,
-        path: req.path,
-        method: req.method,
-        timestamp: new Date().toISOString()
-    });
+    // Only log errors that aren't 404s (to reduce noise)
+    if (err.statusCode !== 404) {
+        console.error(`❌ ${req.method} ${req.path} - ${err.statusCode} (${err.message})`);
+    }
 
     // Development error response (detailed)
     if (process.env.NODE_ENV === 'development') {
